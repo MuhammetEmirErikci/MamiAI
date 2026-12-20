@@ -2,6 +2,8 @@
 
 Muhammet Emir Erikci tarafından üretilen, Türkçe, tek dosyalık **bilgisayarı yöneten** masaüstü asistanı. Neon/HUD kimliği korunur; merkezde büyük, sürekli animasyonlu reaktif çekirdek bulunur.
 
+**İndir (Windows):** [MamiAI.exe — v10.5 (78 MB)](https://github.com/MuhammetEmirErikci/MamiAI/releases/latest/download/MamiAI.exe) · İndir, çift tıkla, çalışır. Kurulum gerekmez.
+
 ## Çekirdek odaklı tasarım
 
 - Merkez: boot ekranındaki çekirdek diliyle çalışan büyük HUD çekirdeği; katmanlı hale, dönen halkalar, tik çemberi, radyal çubuklar, yörünge parçacıkları, nabız halkaları ve durumla değişen renk/enerji. Çekirdek beklemede de canlıdır; konuşma ve dinleme sırasında genliğe göre nabız atar, hızlanır ve parçacıklarını hareketlendirir.
@@ -29,19 +31,14 @@ Muhammet Emir Erikci tarafından üretilen, Türkçe, tek dosyalık **bilgisayar
 - Gemini ile serbest sohbet ve çok adımlı görevler (API anahtarı varsa)
 - 3 tema: Neon, Aurora, Kehribar
 
-## Kurulum
+## Kaynaktan çalıştırma (geliştiriciler için)
 
 ```bash
 pip install -r requirements.txt
+python mami_gui-v10.5.py
 ```
 
 Tkinter ve winsound Windows'ta hazır gelir. Linux'ta mantık testleri için `python3-tk` gerekir.
-
-## Çalıştırma
-
-```bash
-python mami_gui-v10.5.py
-```
 
 ## Sesli Komut (Mikrofon)
 
@@ -59,7 +56,9 @@ python mami_gui-v10.5.py
 
 ## API anahtarı
 
-API anahtarı dosyaya gömülmez. Ayarlar panelinden girin veya `mami_ayar.json` içindeki `gemini_api_key` alanını doldurun. `GEMINI_API_KEY` ortam değişkeni de desteklenir. Anahtar yoksa yerel komutlar çalışmaya devam eder.
+Sohbet ve yapay zekâ özellikleri için Gemini API anahtarı gerekir. Anahtarı [Google AI Studio](https://aistudio.google.com/apikey)'dan ücretsiz alabilirsin.
+
+API anahtarı dosyaya gömülmez. Uygulamadaki Ayarlar panelinden gir veya `mami_ayar.json` içindeki `gemini_api_key` alanını doldur. `GEMINI_API_KEY` ortam değişkeni de desteklenir. Anahtar yoksa yerel komutlar çalışmaya devam eder.
 
 ## Kısayollar
 
@@ -71,26 +70,16 @@ API anahtarı dosyaya gömülmez. Ayarlar panelinden girin veya `mami_ayar.json`
 - Ctrl+,: ayarlar
 - Ctrl+L: girişe odaklan
 
-## EXE Yapma (Windows)
+## EXE (Windows)
 
-1. Bu klasördeki `build_exe.bat` dosyasına çift tıkla.
-2. İlk seferde Python paketleri indirilir (pip, pyinstaller, `SpeechRecognition`, `sounddevice` ve `requirements.txt` içindekiler); bu biraz sürebilir. Bir paket kurulamazsa bat uyarı verir ve devam eder.
-3. Bitince `dist\MamiAI.exe` oluşur. Pencere sonunda bu yol yazılıdır ve kapanmadan bekler.
-4. `MamiAI.exe` dosyasını istediğin yere kopyalayıp çalıştırabilirsin; konsol penceresi açılmaz (`--windowed`).
-
-Bat dosyası ses ve sesli komut modüllerini exe'ye paketler: `--collect-all edge_tts`, `--collect-all google.genai`, `--collect-all speech_recognition`, `--collect-all sounddevice` ve `speech_recognition`, `sounddevice`, `psutil`, `PIL` hidden-import'ları. `pyaudio` yalnızca kuruluysa (`--collect-all pyaudio`, `--hidden-import pyaudio`) eklenir; kurulu değilse bat hata vermez, EXE yine oluşur. Böylece sesli yanıt ve sesli komut exe'de çalışır.
+Windows için derlenmiş `MamiAI.exe` Releases sayfasında: [MamiAI.exe — v10.5](https://github.com/MuhammetEmirErikci/MamiAI/releases/latest/download/MamiAI.exe). İndir ve çift tıkla; kurulum gerekmez. İlk açılış biraz yavaş olabilir (tek dosya exe kendini geçici klasöre açar). Uygulama imzasız olduğu için Windows SmartScreen uyarısı çıkarsa **More info → Run anyway** seçilebilir.
 
 Ayar ve hafıza dosyaları (`mami_ayar.json`, `mami_hafiza.json`, vb.) exe'nin yanında / çalışma klasöründe oluşur.
 
-Notlar:
-
-- Python kurulu değilse `build_exe.bat` Türkçe bir uyarı gösterir ve bekler. Python 3'ü python.org'dan kurup kurulumda "Add python.exe to PATH" seçeneğini işaretle.
-- İlk açılış biraz yavaş olabilir (tek dosya exe kendini geçici klasöre açar).
-- Windows SmartScreen uyarısı çıkarsa **More info → Run anyway** seçilebilir (uygulama imzasız).
-
-Elle üretmek istersen:
+Kendin derlemek istersen (Python kurulu olmalı):
 
 ```bash
+pip install pyinstaller
 pyinstaller --onefile --windowed --name MamiAI --collect-all edge_tts --collect-all google.genai --collect-all speech_recognition --collect-all sounddevice --hidden-import speech_recognition --hidden-import sounddevice --hidden-import psutil --hidden-import PIL mami_gui-v10.5.py
 ```
 
