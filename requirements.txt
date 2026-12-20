@@ -1,0 +1,17 @@
+# MamiAI v10.5 - Python bağımlılıkları
+# Temel (zorunlu)
+google-genai>=1.0.0
+
+# Konuşma (isteğe bağlı; yoksa SAPI / sessiz fallback)
+edge-tts>=6.1.0
+
+# Sistem bilgisi (isteğe bağlı; yoksa Windows API / temel fallback)
+psutil>=5.9.0
+
+# Sesli komut: mikrofon kaydı (sounddevice) + Google ile Türkçe tanıma
+SpeechRecognition>=3.10.0
+sounddevice>=0.4.6
+# PyAudio artık zorunlu değil; kuruluysa yedek kayıt yolu olarak kullanılır.
+
+# .exe üretmek için (geliştirme)
+pyinstaller>=6.0.0
