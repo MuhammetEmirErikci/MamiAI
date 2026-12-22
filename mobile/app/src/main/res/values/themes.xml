@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MamiAI" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#00e5ff</item>
+        <item name="colorPrimaryDark">#050810</item>
+        <item name="colorAccent">#7c4dff</item>
+        <item name="android:windowBackground">#050810</item>
+    </style>
+</resources>
