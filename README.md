@@ -110,14 +110,15 @@ python -m py_compile mami_gui-v10.5.py
 
 ## Android (Telefon) Sürümü
 
-Muhammet Emir Erikci tarafından üretilen MamiAI'nin telefonda çalışan sürümü bir web uygulamasıdır (PWA). Tarayıcıdan açılır, ana ekrana eklenebilir.
+Muhammet Emir Erikci tarafından üretilen MamiAI'nin telefonda çalışan sürümü indirilebilir bir APK dosyasıdır.
 
-- Android linki: https://mamiai-android-1fkvrp.freebuff.site
+- APK indir (Android): https://github.com/MuhammetEmirErikci/MamiAI/releases/download/v1.1-android/app-debug.apk
+- PWA (yedek, tarayıcıdan): https://mamiai-android-1fkvrp.freebuff.site
 - Windows linki: https://github.com/MuhammetEmirErikci/MamiAI/releases/latest/download/MamiAI.exe
 
-Telefonda açma:
-1. Chrome'da Android linkini aç.
-2. Menüden "Ana ekrana ekle" seç.
-3. Ana ekrandaki MamiAI simgesine dokun.
+Kurulum:
+1. Android telefonda APK linkini aç ve dosyayı indir.
+2. İndirilen dosyaya dokun; gerekirse "Bilinmeyen kaynaklardan kurulum" iznini ver.
+3. Kurulumu tamamla, ana ekrandaki MamiAI simgesine dokun.
 
-Kaynak kodu bu reponun `android/` klasöründedir.
+Kaynak kodu bu reponun `android/` (web) ve `mobile/` (Android sarmalayıcı) klasörlerindedir.

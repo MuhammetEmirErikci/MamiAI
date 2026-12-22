@@ -1,0 +1,49 @@
+name: Build Android APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mobile/**'
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Copy web assets into Android project
+        run: |
+          rm -rf mobile/app/src/main/assets
+          mkdir -p mobile/app/src/main/assets
+          cp -r android/* mobile/app/src/main/assets/
+
+      - name: Build debug APK
+        working-directory: mobile
+        run: gradle :app:assembleDebug --stacktrace
+
+      - name: Upload APK to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK="mobile/app/build/outputs/apk/debug/app-debug.apk"
+          ls -la "$APK"
+          gh release upload v1.1-android "$APK" --clobber
