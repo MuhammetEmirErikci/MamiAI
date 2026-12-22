@@ -6,7 +6,7 @@ const state = {
   sesliYanit: true,
   durum: "Hazır",
   energy: 0,
-  apiKey: localStorage.getItem("mami_api_key") || "",
+  apiKey: (localStorage.getItem("mami_api_key") || "").trim(),
   model: localStorage.getItem("mami_model") || "gemini-2.0-flash",
   notlar: JSON.parse(localStorage.getItem("mami_notlar") || "[]"),
   chatHistory: JSON.parse(localStorage.getItem("mami_chat") || "[]"),
@@ -127,6 +127,7 @@ function notlariListele() {
 
 // ---------- Gemini ----------
 async function geminiSor(mesaj) {
+  state.apiKey = (state.apiKey || "").trim();
   if (!state.apiKey) {
     return "API anahtarı girilmedi. Ayarlar (⚙) bölümünden kendi Gemini anahtarını ekle. Muhammet Emir Erikci tarafından üretilen.";
   }
@@ -148,7 +149,22 @@ async function geminiSor(mesaj) {
       const err = await res.text();
       setDurum("Hazır");
       state.energy = 0;
-      return "Gemini hatası: " + res.status + " " + err.slice(0, 200);
+      let msg = "Gemini hatası (" + res.status + ")";
+      const low = (err || "").toLowerCase();
+      if (res.status === 400 && (low.includes("api_key_invalid") || low.includes("api key not valid") || low.includes("invalid api key"))) {
+        msg = "API anahtarı geçersiz. Ayarlar (⚙) bölümünden anahtarını kontrol et.";
+      } else if (res.status === 401 || res.status === 403) {
+        msg = "API anahtarı yetkisiz veya kota aşıldı (" + res.status + ").";
+      } else if (res.status === 404) {
+        msg = "Seçilen model bulunamadı (" + res.status + "). Ayarlar'dan modeli değiştir.";
+      } else if (res.status === 429) {
+        msg = "Çok sık istek gönderildi, biraz bekle (" + res.status + ").";
+      } else if (res.status >= 500) {
+        msg = "Gemini servisi şu an kullanılamıyor (" + res.status + ").";
+      } else {
+        msg = msg + ": " + (err || "").slice(0, 160);
+      }
+      return msg + "\nAyrıntı: HTTP " + res.status + " " + (err || "").slice(0, 120);
     }
     const data = await res.json();
     const txt = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("") || "Yanıt alınamadı.";
@@ -160,7 +176,11 @@ async function geminiSor(mesaj) {
   } catch (e) {
     setDurum("Hazır");
     state.energy = 0;
-    return "Bağlantı hatası: " + e.message;
+    const detail = (e && e.message) ? e.message : String(e);
+    if (/failed to fetch|networkerror|network request failed/i.test(detail)) {
+      return "İnternet bağlantısı yok veya istek engellendi.\nAyrıntı: " + detail;
+    }
+    return "Bağlantı hatası: " + detail;
   }
 }
 

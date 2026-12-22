@@ -112,7 +112,7 @@ python -m py_compile mami_gui-v10.5.py
 
 Muhammet Emir Erikci tarafından üretilen MamiAI'nin telefonda çalışan sürümü indirilebilir bir APK dosyasıdır.
 
-- APK indir (Android): https://github.com/MuhammetEmirErikci/MamiAI/releases/download/v1.1-android/app-debug.apk
+- APK indir (Android): https://github.com/MuhammetEmirErikci/MamiAI/releases/download/v1.2-android/app-debug.apk
 - PWA (yedek, tarayıcıdan): https://mamiai-android-1fkvrp.freebuff.site
 - Windows linki: https://github.com/MuhammetEmirErikci/MamiAI/releases/latest/download/MamiAI.exe
 

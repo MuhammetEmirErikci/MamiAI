@@ -53,4 +53,4 @@ jobs:
         run: |
           APK="mobile/app/build/outputs/apk/debug/app-debug.apk"
           ls -la "$APK"
-          gh release upload v1.1-android "$APK" --clobber
+          gh release upload v1.2-android "$APK" --clobber

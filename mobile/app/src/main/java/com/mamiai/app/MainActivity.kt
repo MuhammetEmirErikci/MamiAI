@@ -25,6 +25,10 @@ class MainActivity : Activity() {
         s.mediaPlaybackRequiresUserGesture = false
         s.allowFileAccess = true
         s.allowContentAccess = true
+        // file:// origin'den HTTPS Gemini API'sine istek atabilmek için gerekli
+        s.allowUniversalAccessFromFileURLs = true
+        s.allowFileAccessFromFileURLs = true
+        s.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = object : WebChromeClient() {
             override fun onPermissionRequest(request: PermissionRequest) {
