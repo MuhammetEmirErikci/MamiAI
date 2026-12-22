@@ -132,7 +132,7 @@ async function geminiSor(mesaj) {
   }
   setDurum("Düşünüyor");
   state.energy = 0.6;
-  const system = "Sen MamiAI'sin. Türkçe cevap ver. Kısa ve net ol. Kullanıcının hafıza notları:\n" + (state.notlar.join("\n") || "(yok)") + "\nAsla 'Profesör' kelimesini kullanma. YouTube ile ilgili hiçbir şey önerme. Muhammet Emir Erikci tarafından üretilen bir asistansın.";
+  const system = "Sen MamiAI'sin. Türkçe cevap ver. Kısa ve net ol. Kullanıcının hafıza notları:\n" + (state.notlar.join("\n") || "(yok)") + "\nMuhammet Emir Erikci tarafından üretilen bir asistansın.";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${state.model}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
   try {
     const res = await fetch(url, {
