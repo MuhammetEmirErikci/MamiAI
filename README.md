@@ -1,6 +1,6 @@
 # MamiAI v10.5
 
-![MamiAI animasyonlu çekirdek](assets/mamiai-core.gif)
+<img src="assets/mamiai-core.gif" alt="MamiAI animasyonlu çekirdek" width="520">
 
 Muhammet Emir Erikci tarafından üretilen, Türkçe, tek dosyalık **bilgisayarı yöneten** masaüstü asistanı. Neon/HUD kimliği korunur; merkezde büyük, sürekli animasyonlu reaktif çekirdek bulunur.
 
