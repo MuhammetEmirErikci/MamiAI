@@ -2,12 +2,6 @@ name: Build Windows EXE
 
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - 'v10.6'
-
-permissions:
-  contents: write
 
 jobs:
   build:
@@ -21,25 +15,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Assemble source file
-        run: |
-          if ((Test-Path "mami_gui-v10.6.py") -and ((Get-Item "mami_gui-v10.6.py").Length -lt 200000)) {
-            $parts = @("mami_gui-v10.6.py") + (Get-ChildItem "mami_gui-v10.6.part*.txt" | Sort-Object Name | ForEach-Object { $_.FullName })
-            $out = ""
-            foreach ($p in $parts) { $out += [IO.File]::ReadAllText($p) }
-            # Fix known typos introduced during part upload
-            $out = $out -replace 'fg=t\["muted"\)', 'fg=t["muted"]'
-            $out = $out -replace 'self\._dosya_cal\(f"din_\{idx % 4\}", bekle=False\)', 'self._dosya_cal(f"din_{idx % 4}", bekle=True)'
-            [IO.File]::WriteAllText("mami_gui-v10.6.py", $out)
-          }
-          if (-not (Test-Path "mami_gui-v10.6.py")) { throw "No source file found" }
-          Write-Host "Assembled size:" (Get-Item "mami_gui-v10.6.py").Length
-
       - name: Verify source compiles
         run: |
-          python -m py_compile mami_gui-v10.6.py
+          python -m py_compile mami_gui-v10.5.py
           Write-Host "py_compile OK"
-          Get-Item mami_gui-v10.6.py
+          Get-Item mami_gui-v10.5.py
 
       - name: Install dependencies
         run: |
@@ -57,28 +37,9 @@ jobs:
             --hidden-import sounddevice `
             --hidden-import psutil `
             --hidden-import PIL `
-            mami_gui-v10.6.py
+            mami_gui-v10.5.py
 
       - name: Verify EXE
         run: |
           if (-not (Test-Path "dist\MamiAI.exe")) { throw "dist\MamiAI.exe not found" }
           Get-Item "dist\MamiAI.exe"
-
-      - name: Commit assembled source and clean parts
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add mami_gui-v10.6.py
-          git rm -f mami_gui-v10.6.part*.txt 2>$null
-          if (-not (git diff --cached --quiet)) { git commit -m "assemble mami_gui-v10.6.py from parts"; git push origin main }
-
-      - name: Create release and upload EXE
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          $tag = "v10.6"
-          $release = gh release view $tag 2>$null
-          if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --title "MamiAI v10.6" --notes "MamiAI v10.6 Windows executable." --target main
-          }
-          gh release upload $tag "dist\MamiAI.exe" --clobber
