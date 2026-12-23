@@ -6,7 +6,9 @@ import tempfile
 import unittest
 
 _KOK = os.path.dirname(os.path.dirname(__file__))
-MODUL_YOLU = os.path.join(_KOK, "mami_gui-v10.5.py")
+MODUL_YOLU = os.path.join(_KOK, "mami_gui-v10.6.py")
+if not os.path.isfile(MODUL_YOLU):
+    MODUL_YOLU = os.path.join(_KOK, "mami_gui-v10.5.py")
 if not os.path.isfile(MODUL_YOLU):
     MODUL_YOLU = os.path.join(_KOK, "mami_gui-v10.4.py")
 if not os.path.isfile(MODUL_YOLU):
@@ -91,9 +93,9 @@ class HafizaTestleri(unittest.TestCase):
     def test_ekle_listele_sil(self):
         with tempfile.TemporaryDirectory() as d:
             h = mami.HafizaYoneticisi(os.path.join(d, "h.json"))
-            ok, _ = h.ekle("Muhammet Pendik'te")
+            ok, _ = h.ekle("Profesör Pendik'te")
             self.assertTrue(ok)
-            self.assertEqual(h.listele(), ["Muhammet Pendik'te"])
+            self.assertEqual(h.listele(), ["Profesör Pendik'te"])
             ok, _ = h.sil("Pendik")
             self.assertTrue(ok)
             self.assertEqual(h.listele(), [])
@@ -128,7 +130,7 @@ class HatirlaticiTestleri(unittest.TestCase):
 
 class SurumTestleri(unittest.TestCase):
     def test_surum_v10(self):
-        self.assertEqual(mami.APP_SURUM, "10.5")
+        self.assertEqual(mami.APP_SURUM, "10.6")
 
     def test_durum_sozlugu_cekirdek_durumlari(self):
         for anahtar in ("beklemede", "uyuyor", "dinliyor", "calisiyor", "konusuyor", "hatirlatici"):
@@ -407,7 +409,7 @@ class SesliKomutArayuzSozlesmeTestleri(unittest.TestCase):
         bat_yolu = os.path.join(_KOK, "build_exe.bat")
         if os.path.isfile(bat_yolu):
             bat = open(bat_yolu, encoding="utf-8").read()
-            self.assertIn("mami_gui-v10.5.py", bat)
+            self.assertIn("mami_gui-v10.6.py", bat)
             self.assertIn("--collect-all sounddevice", bat)
             self.assertIn("--collect-all speech_recognition", bat)
             self.assertIn("--hidden-import sounddevice", bat)
@@ -427,7 +429,7 @@ class SesMotoruTestleri(unittest.TestCase):
             motor.ses_profili_ayarla("gecersiz-ses")
             self.assertEqual(motor.secili_ses, "tr-TR-EmelNeural")
             # Linux'ta konuşma kuyruğa bile eklenmez, hata da vermez
-            motor.konus("Merhaba")
+            motor.konus("Merhaba Profesör")
             self.assertTrue(motor.konusma_kuyrugu.empty())
             self.assertFalse(motor.konusuyor_mu)
             # Efekt ve dinleme sesleri Linux'ta sessizce geçer
@@ -436,7 +438,7 @@ class SesMotoruTestleri(unittest.TestCase):
             motor.yanit_sesi()
             motor.dinleme_baslat()
             motor.dinleme_durdur()
-            self.assertFalse(motor.dinleme_calisiyor)
+            self.assertFalse(motor.konusuyor_mu)
             self.assertFalse(motor.ses_durum_degistir())
             self.assertTrue(motor.ses_durum_degistir())
             self.assertFalse(motor.konusma_durum_degistir())

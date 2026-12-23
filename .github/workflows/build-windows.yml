@@ -1,0 +1,55 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v10.6'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build EXE with PyInstaller
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name MamiAI `
+            --collect-all edge_tts `
+            --collect-all google.genai `
+            --collect-all speech_recognition `
+            --collect-all sounddevice `
+            --hidden-import speech_recognition `
+            --hidden-import sounddevice `
+            --hidden-import psutil `
+            --hidden-import PIL `
+            mami_gui-v10.6.py
+
+      - name: Verify EXE
+        run: |
+          if (-not (Test-Path "dist\MamiAI.exe")) { throw "dist\MamiAI.exe not found" }
+          Get-Item "dist\MamiAI.exe"
+
+      - name: Create release and upload EXE
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "v10.6"
+          $release = gh release view $tag 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --title "MamiAI v10.6" --notes "MamiAI v10.6 Windows executable." --target main
+          }
+          gh release upload $tag "dist\MamiAI.exe" --clobber
