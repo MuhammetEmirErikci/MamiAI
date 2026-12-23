@@ -1,4 +1,6 @@
-# MamiAI v10.6
+# MamiAI v10.5
+
+![MamiAI animasyonlu çekirdek](assets/mamiai-core.gif)
 
 Muhammet Emir Erikci tarafından üretilen, Türkçe, tek dosyalık **bilgisayarı yöneten** masaüstü asistanı. Neon/HUD kimliği korunur; merkezde büyük, sürekli animasyonlu reaktif çekirdek bulunur.
 
@@ -14,7 +16,7 @@ Muhammet Emir Erikci tarafından üretilen, Türkçe, tek dosyalık **bilgisayar
 - Açılış (boot) ekranı korunur; yükleme animasyonu, ilerleme çubuğu ve çekirdek görsel dili aynıdır.
 - Ayarlar (API anahtarı, ses, tema, hafıza, hatırlatıcılar) sağdaki panelden açılır; açılışı engellemez.
 - API anahtarı yokken de çekirdek, sistem komutları ve yerel bilgisayar komutları çalışır.
-- **Sesli komut (v10.6):** Komut kutusunun hemen ÜSTÜNDE, ortalanmış **MİKROFON: KAPALI** düğmesi vardır. Tek tıkla aç: düğme **MİKROFON: AÇIK • DİNLİYOR** olur, çekirdek "Dinliyor / Dinliyorum..." durumuna geçer. Tekrar tıkla (veya Ctrl+M / Esc): kapanır. Söylediğin Türkçe cümle komut kutusuna yazılır ve otomatik gönderilir; yanıt normal şekilde sesli okunur. Düğme her zaman tıklanabilir; paket eksikse tıklayınca Türkçe uyarı verir.
+- **Sesli komut (v10.5):** Komut kutusunun hemen ÜSTÜNDE, ortalanmış **MİKROFON: KAPALI** düğmesi vardır. Tek tıkla aç: düğme **MİKROFON: AÇIK • DİNLİYOR** olur, çekirdek "Dinliyor / Dinliyorum..." durumuna geçer. Tekrar tıkla (veya Ctrl+M / Esc): kapanır. Söylediğin Türkçe cümle komut kutusuna yazılır ve otomatik gönderilir; yanıt normal şekilde sesli okunur. Düğme her zaman tıklanabilir; paket eksikse tıklayınca Türkçe uyarı verir.
 
 ## Yetenekler
 
@@ -40,7 +42,7 @@ Tkinter ve winsound Windows'ta hazır gelir. Linux'ta mantık testleri için `py
 ## Çalıştırma
 
 ```bash
-python mami_gui-v10.6.py
+python mami_gui-v10.5.py
 ```
 
 ## Sesli Komut (Mikrofon)
@@ -91,14 +93,14 @@ Notlar:
 Elle üretmek istersen:
 
 ```bash
-pyinstaller --onefile --windowed --name MamiAI --collect-all edge_tts --collect-all google.genai --collect-all speech_recognition --collect-all sounddevice --hidden-import speech_recognition --hidden-import sounddevice --hidden-import psutil --hidden-import PIL mami_gui-v10.6.py
+pyinstaller --onefile --windowed --name MamiAI --collect-all edge_tts --collect-all google.genai --collect-all speech_recognition --collect-all sounddevice --hidden-import speech_recognition --hidden-import sounddevice --hidden-import psutil --hidden-import PIL mami_gui-v10.5.py
 ```
 
 ## Testler
 
 ```bash
 python -m pytest -q tests/test_mami_v9.py
-python -m py_compile mami_gui-v10.6.py
+python -m py_compile mami_gui-v10.5.py
 ```
 
 ## Bilinen sınırlar
@@ -120,3 +122,5 @@ Kurulum:
 1. Android telefonda APK linkini aç ve dosyayı indir.
 2. İndirilen dosyaya dokun; gerekirse "Bilinmeyen kaynaklardan kurulum" iznini ver.
 3. Kurulumu tamamla, ana ekrandaki MamiAI simgesine dokun.
+
+Kaynak kodu bu reponun `android/` (web) ve `mobile/` (Android sarmalayıcı) klasörlerindedir.

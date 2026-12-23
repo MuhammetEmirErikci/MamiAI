@@ -2,10 +2,10 @@
 chcp 65001 >nul
 setlocal EnableExtensions
 cd /d "%~dp0"
-title MamiAI v10.6 - EXE Oluşturucu
+title MamiAI v10.5 - EXE Oluşturucu
 
 echo =============================================
-echo   MamiAI v10.6 - Windows EXE Oluşturma
+echo   MamiAI v10.5 - Windows EXE Oluşturma
 echo =============================================
 echo.
 
@@ -25,8 +25,8 @@ if not defined PY (
   exit /b 1
 )
 
-if not exist "mami_gui-v10.6.py" (
-  echo [HATA] mami_gui-v10.6.py bulunamadı.
+if not exist "mami_gui-v10.5.py" (
+  echo [HATA] mami_gui-v10.5.py bulunamadı.
   echo Bu dosyayı build_exe.bat ile aynı klasörde tutun.
   echo.
   pause
@@ -84,7 +84,7 @@ echo PyAudio kurulu değil; EXE sounddevice ile oluşturulacak.
   --hidden-import sounddevice ^
   --hidden-import psutil ^
   --hidden-import PIL ^
-  mami_gui-v10.6.py
+  mami_gui-v10.5.py
 if errorlevel 1 goto exe_hata
 goto exe_tamam
 
@@ -101,7 +101,7 @@ echo PyAudio kurulu; EXE sounddevice + PyAudio yedeği ile oluşturulacak.
   --hidden-import pyaudio ^
   --hidden-import psutil ^
   --hidden-import PIL ^
-  mami_gui-v10.6.py
+  mami_gui-v10.5.py
 if errorlevel 1 goto exe_hata
 goto exe_tamam
 

@@ -1,4 +1,4 @@
-# MamiAI v10.6 - Python bağımlılıkları
+# MamiAI v10.5 - Python bağımlılıkları
 # Temel (zorunlu)
 google-genai>=1.0.0
 
