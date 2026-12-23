@@ -27,6 +27,9 @@ jobs:
             $parts = @("mami_gui-v10.6.py") + (Get-ChildItem "mami_gui-v10.6.part*.txt" | Sort-Object Name | ForEach-Object { $_.FullName })
             $out = ""
             foreach ($p in $parts) { $out += [IO.File]::ReadAllText($p) }
+            # Fix known typos introduced during part upload
+            $out = $out -replace 'fg=t\["muted"\)', 'fg=t["muted"]'
+            $out = $out -replace 'self\._dosya_cal\(f"din_\{idx % 4\}", bekle=False\)', 'self._dosya_cal(f"din_{idx % 4}", bekle=True)'
             [IO.File]::WriteAllText("mami_gui-v10.6.py", $out)
           }
           if (-not (Test-Path "mami_gui-v10.6.py")) { throw "No source file found" }
