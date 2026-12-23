@@ -21,11 +21,6 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
       - name: Assemble source file
         run: |
           if ((Test-Path "mami_gui-v10.6.py") -and ((Get-Item "mami_gui-v10.6.py").Length -lt 200000)) {
@@ -35,11 +30,18 @@ jobs:
             [IO.File]::WriteAllText("mami_gui-v10.6.py", $out)
           }
           if (-not (Test-Path "mami_gui-v10.6.py")) { throw "No source file found" }
+          Write-Host "Assembled size:" (Get-Item "mami_gui-v10.6.py").Length
 
       - name: Verify source compiles
         run: |
           python -m py_compile mami_gui-v10.6.py
+          Write-Host "py_compile OK"
           Get-Item mami_gui-v10.6.py
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
       - name: Build EXE with PyInstaller
         run: |
